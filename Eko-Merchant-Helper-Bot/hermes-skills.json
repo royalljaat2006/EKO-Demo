@@ -1,0 +1,54 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "check_wallet_balance",
+      "description": "Get the current main prepaid wallet balance and AEPS settlement pool balance for the Eko Kendra merchant.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "merchantId": {
+            "type": "string",
+            "description": "Optional merchant ID (defaults to EKO_DEV_101)"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "check_transaction_status",
+      "description": "Check the live status (SUCCESS, PENDING, FAILED) of an AEPS, DMT, or Recharge transaction using its Eko TID or customer mobile number.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The Eko Transaction ID (e.g., TXN987654) or 10-digit customer mobile number."
+          }
+        },
+        "required": ["query"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_commission_report",
+      "description": "Retrieve the total commission earned from AEPS cash withdrawals and Domestic Money Transfers for a specific time period.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "timeframe": {
+            "type": "string",
+            "enum": ["today", "yesterday", "month"],
+            "description": "The timeframe for the commission report (default is today)."
+          }
+        },
+        "required": ["timeframe"]
+      }
+    }
+  }
+]
