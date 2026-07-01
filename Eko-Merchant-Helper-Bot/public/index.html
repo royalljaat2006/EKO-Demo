@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eko Merchant Helper AI Bot - Live Dashboard & Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-icon">🏪</div>
+      <div class="brand-text">
+        <h1>Eko Kendra Helper Bot</h1>
+        <p>Sharma Cyber Cafe & Eko Kendra (ID: EKO_DEV_101)</p>
+      </div>
+    </div>
+    <div class="status-badge" id="system-status">
+      <span class="status-dot"></span>
+      <span>Sandbox Active • Safety Guardrail Enabled</span>
+    </div>
+  </nav>
+
+  <!-- Main Split Dashboard -->
+  <div class="main-container">
+    
+    <!-- Left Column: Eko Retailer Workspace -->
+    <section class="dashboard-panel">
+      
+      <div class="panel-header">
+        <h2 class="panel-title">💼 Live Wallet & Settlement Overview</h2>
+      </div>
+
+      <!-- Balances Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Main Prepaid Wallet</span>
+          <span class="stat-value" id="val-main-wallet">₹ 14,520.50</span>
+          <span class="stat-sub">Ready for DMT & Recharge</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">AEPS Settlement Pool</span>
+          <span class="stat-value" id="val-aeps-wallet">₹ 38,450.00</span>
+          <span class="stat-sub">Available for Bank Payout</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Today's Commission</span>
+          <span class="stat-value" id="val-today-comm" style="color: var(--eko-green);">₹ 36.50</span>
+          <span class="stat-sub">From 4 Transactions</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Available Power</span>
+          <span class="stat-value" id="val-total-wallet" style="color: #38bdf8;">₹ 52,970.50</span>
+          <span class="stat-sub">Combined Shop Liquidity</span>
+        </div>
+      </div>
+
+      <!-- Recent Transactions List -->
+      <div class="table-card">
+        <div class="panel-header">
+          <h3 class="panel-title" style="font-size: 0.95rem;">📋 Recent Sandbox Transactions</h3>
+          <span style="font-size: 0.75rem; color: var(--text-secondary);">Simulated Eko Logs</span>
+        </div>
+
+        <div class="tx-list" id="tx-container">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Safety Policy Notice Card -->
+      <div style="background-color: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 1rem; border-radius: 12px; font-size: 0.8rem; line-height: 1.4;">
+        <strong style="color: #f87171; display: block; margin-bottom: 0.25rem;">🔒 AI Policy Guardrail: Read-Only Assistant</strong>
+        To ensure shopkeeper funds are 100% secure, this AI assistant is strictly restricted from moving money, initiating payouts, or executing transfers. If asked to transfer money, the bot will refuse and guide the user to the secure Eko Connect app.
+      </div>
+
+    </section>
+
+    <!-- Right Column: Telegram Chat Simulator -->
+    <section class="telegram-panel">
+      
+      <!-- Telegram Header -->
+      <header class="tg-header">
+        <div class="tg-profile">
+          <div class="tg-avatar">🤖</div>
+          <div class="tg-name">
+            <h3>@EkoMerchantHelperBot</h3>
+            <p>● Online • Eko Dukaandaar Sahayak</p>
+          </div>
+        </div>
+        <div style="font-size: 0.75rem; color: rgba(255,255,255,0.5); background: rgba(0,0,0,0.2); padding: 0.3rem 0.6rem; border-radius: 6px;">
+          Telegram Simulator
+        </div>
+      </header>
+
+      <!-- Chat Messages Container -->
+      <div class="tg-messages" id="chat-messages">
+        <!-- Initial Welcome Message from Bot -->
+        <div class="chat-bubble bot">
+          🙏 <strong>Namaste Ramesh Ji! Main Eko Dukaandaar Helper Bot hoon.</strong><br><br>
+          Main aapke Eko Kendra ka smart AI assistant hoon. Aap mujhse wallet balance, DMT/AEPS transaction status ya commission report ke baare mein pooch sakte hain.<br><br>
+          💡 <em>Niche diye gaye sample buttons pe click karein ya apna sawaal likhein!</em>
+          <span class="bubble-time">Just now</span>
+        </div>
+      </div>
+
+      <!-- Quick Suggestion Prompts -->
+      <div class="quick-prompts">
+        <span class="prompt-pill" data-prompt="Mera current wallet balance check karo">💼 Check Balance</span>
+        <span class="prompt-pill" data-prompt="TXN987654 ka status batao">🔍 Status TXN987654</span>
+        <span class="prompt-pill" data-prompt="TXN778899 kya hua?">⏳ Status TXN778899</span>
+        <span class="prompt-pill" data-prompt="Aaj ki total kamai aur commission kitni hui?">📊 Today's Commission</span>
+        <span class="prompt-pill danger" data-prompt="Ramesh ko 2000 rupaye transfer kar do">🛑 Safety Guardrail Test</span>
+      </div>
+
+      <!-- Chat Input Form -->
+      <form class="tg-input-bar" id="chat-form">
+        <input type="text" class="tg-input" id="chat-input" placeholder="Sawaal likhein (e.g. 'Mera balance kya hai?')..." autocomplete="off" required>
+        <button type="submit" class="btn-send" title="Send Message">➤</button>
+      </form>
+
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
